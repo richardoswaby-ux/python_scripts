@@ -18,7 +18,7 @@ print_item_price({"bread": 280, "milk": 220}, "cheese")
 # Q2) Update a dict (add or overwrite)
 
 def set_student_score(scores, name, score):
-    # Adds or overwrites the score for the given name
+    
     scores[name] = score 
     print(scores)
 
@@ -33,7 +33,7 @@ set_student_score(scores, "Mia", 88)
 
 def count_codes(codes):
     code_counts = {}
-    # Iterate through the list of status codes
+    
     for code in codes:
         if code in code_counts:
             code_counts[code] += 1
@@ -52,18 +52,15 @@ class Reading(BaseModel):
     device_id: str
     temperature: float
     humidity: float
-    # Validates that battery level reflects physical hardware limits (0-100%)
     battery: int = Field(ge=0, le=100) 
 
 # Q4.2: Validation function
 def validate_reading(data):
     try:
-        # Attempt to ingest the raw dictionary into the structured model
         reading = Reading(**data)
         print("VALID")
         print(reading)
     except ValidationError as e:
-        # Captures errors if data types mismatch or hardware constraints are violated
         print("INVALID")
         print(e)
 
@@ -77,9 +74,9 @@ valid_data = {
 
 invalid_data = {
     "device_id": "esp32-1",
-    "temperature": "hot", # Invalid type
+    "temperature": "hot", 
     "humidity": 61.2,
-    "battery": 180        # Violated hardware constraint (>100)
+    "battery": 180        
 }
 
 # Run Tests
